@@ -84,6 +84,8 @@ fun BoxScope.StatusBar(
     val shadowColor = palette.resolve(shadowStored, Color.Black.copy(alpha = 0.6f))
     val buttonSize = rp(80f * scale)
     val rightEdge = screenW - 112f
+    val clockLeft = info.showClock && settings[Keys.Clock.left]
+    val leftEdge = settings[Keys.Categories.startMargin] * screenW
     val density = LocalDensity.current
     var clockMaxWidth by remember { mutableIntStateOf(0) }
 
@@ -151,7 +153,7 @@ fun BoxScope.StatusBar(
                     style = QTheme.type.clock(size).copy(
                         shadow = if (shadowColor.alpha > 0f) Shadow(shadowColor, blurRadius = with(density) { 5.dp.toPx() }) else null,
                     ),
-                    textAlign = TextAlign.End,
+                    textAlign = if (clockLeft) TextAlign.Start else TextAlign.End,
                     modifier = Modifier
                         .padding(horizontal = 8.dp)
                         .graphicsLayer { this.alpha = clockAlpha }
@@ -167,11 +169,14 @@ fun BoxScope.StatusBar(
         val height = placeables.maxOfOrNull { it.height } ?: 0
         val right = (rightEdge / 2f * density.density).toInt()
         layout(constraints.maxWidth, height) {
+            // On the left the clock leaves the row: the buttons stay packed against the right edge.
+            val packed = if (clockLeft) placeables.dropLast(1) else placeables
             var x = right
-            for (pl in placeables.asReversed()) {
+            for (pl in packed.asReversed()) {
                 x -= pl.width
                 pl.place(x, (height - pl.height) / 2)
             }
+            if (clockLeft) placeables.last().place((leftEdge / 2f * density.density).toInt(), 0)
         }
     }
 }
