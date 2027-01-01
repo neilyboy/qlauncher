@@ -290,6 +290,9 @@ object Keys {
         val show = BoolKey("clock.show", true, "appearance_statusbar_clock_show", theme = true, icon = "access_time").reg()
         val size = IntKey("clock.size", 32, 16, 64, 8, "appearance_statusbar_clock_size", theme = true, icon = "format_size").reg()
 
+        /** The clock sits at the top left, in line with the rows, instead of the top right. */
+        val left = BoolKey("clock.left", false, theme = true, icon = "arrow_left").reg()
+
         /** Empty = the system's short time format. */
         val formatLine1 = StringKey("clock.format_line1", "", "appearance_statusbar_clock_format_l1", theme = true, icon = "text_fields").reg()
         val formatLine2 = StringKey("clock.format_line2", "", "appearance_statusbar_clock_format_l2", theme = true, icon = "text_fields").reg()

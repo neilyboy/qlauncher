@@ -185,6 +185,7 @@
     <string name="settings_autohide_status">Hide status bar on scroll</string>
     <string name="settings_show_clock">Show clock</string>
     <string name="settings_clock_size">Clock font size</string>
+    <string name="settings_clock_left">Clock on the left</string>
     <string name="settings_clock_color">Clock color</string>
     <string name="settings_drop_shadow">Drop shadow</string>
     <string name="settings_clock_line1">Clock format (line 1)</string>

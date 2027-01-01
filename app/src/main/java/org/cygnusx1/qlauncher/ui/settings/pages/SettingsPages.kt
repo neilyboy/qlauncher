@@ -281,6 +281,7 @@ object SettingsPages {
                 listOf(
                     toggle(Keys.Clock.show, R.string.settings_show_clock),
                     slider(Keys.Clock.size, R.string.settings_clock_size),
+                    toggle(Keys.Clock.left, R.string.settings_clock_left),
                     color(Keys.Clock.color, R.string.settings_clock_color),
                     color(Keys.Clock.shadow, R.string.settings_drop_shadow),
                     textEntry(Keys.Clock.formatLine1, R.string.settings_clock_line1, R.string.settings_clock_default_format),
